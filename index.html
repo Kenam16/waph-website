@@ -463,6 +463,7 @@ html[lang="am"] .gcard h4{font-size:1.12rem}
 .offices{display:grid;justify-items:center;gap:16px;margin-top:34px}
 .orow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
 .orow .fin{margin-left:clamp(18px,4vw,48px)}
+.obrk{display:none}
 .offices b{color:var(--gold-text);font-size:.9rem;margin-right:6px}
 .offices span{padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--tint);font-size:.9rem;font-weight:600}
 .waph-cta{text-align:center;margin-top:44px}
@@ -537,6 +538,40 @@ html[lang="am"] .gcard h4{font-size:1.12rem}
   .mono-stage{max-width:300px}
 }
 @media (max-width:380px){ .brand b{font-size:1.02rem} .brand img{height:32px} .brand{gap:8px} .pill button{padding:5px 7px} }
+
+/* ===== phone fixes (Montserrat Alternates is wider) ===== */
+/* 2. sword: when stacked, give the emblem its own space above the card */
+@media (max-width:900px){
+  .blade{height:auto;padding:6px 0 22px}
+  .blade img{width:100px}
+  .blade::before{top:0;bottom:8px}
+}
+.brand{min-width:0;flex:0 1 auto}
+.nav-right{flex:none}
+@media (max-width:600px){
+  /* 1. top bar: smaller name, theme switch shows one icon (tap it to change) */
+  html[data-font] .brand b{font-size:1.12rem}
+  .brand{gap:8px}
+  .nav-right{gap:6px}
+  .pill[aria-label="Theme"] button.on{display:none}
+  .pill[aria-label="Theme"] button{padding:6px 8px}
+  .burger{width:40px;height:40px}
+  /* 3. offices: label on top, three offices, then Finance on its own line */
+  .orow{gap:8px}
+  .orow b{flex-basis:100%;text-align:center;margin:0 0 4px}
+  .obrk{display:block;flex-basis:100%;height:10px}
+  .orow .fin{margin-left:0}
+  .offices span{padding:8px 14px;font-size:.86rem}
+}
+@media (max-width:380px){
+  .channels>*,.legend div{min-width:0}
+  .channel .go{white-space:normal;text-align:left}
+  .legend b{white-space:normal;text-align:right}
+  .channel{padding:16px}
+  html[data-font] .brand b{font-size:1rem}
+  .brand img{height:30px}
+  .pill button{padding:5px 7px;font-size:.76rem}
+}
 .brand b{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -1373,7 +1408,7 @@ function render(){
   $('#edge1').innerHTML = t.edge1.map(x => `<li>${x}</li>`).join('');
   $('#edge2').innerHTML = t.edge2.map(x => `<li>${x}</li>`).join('');
   $('#ggrid').innerHTML = t.groups.map((g,i) => `<div class="gcard reveal" style="--d:${(i%4)*.06}s"><span class="gn">${GEEZ[i]}</span><h4>${g[0]}</h4><p>${g[1]}</p></div>`).join('');
-  $('#offices').innerHTML = `<div class="orow"><b>${t.officesLabel}:</b>` + t.offices.map(o => `<span>${o}</span>`).join('') + `<span class="fin">${t.fin}</span></div>`;
+  $('#offices').innerHTML = `<div class="orow"><b>${t.officesLabel}:</b>` + t.offices.map(o => `<span>${o}</span>`).join('') + `<i class="obrk"></i><span class="fin">${t.fin}</span></div>`;
 
   observe(); bindCards(); bindMagnets();
 }
