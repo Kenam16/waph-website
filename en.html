@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-font="altall">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,12 +26,12 @@
 <script>
   // pick theme before paint (no flash)
   (function(){var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('ww.theme')||'light';if(t!=='dark')t='light';document.documentElement.dataset.theme=t;})();
-  // font preview: ?font=alt (Montserrat Alternates headings) or ?font=altall (everywhere). Only loads when asked.
-  (function(){var f=new URLSearchParams(location.search).get('font');if(f!=='alt'&&f!=='altall')return;document.documentElement.dataset.font=f;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap';document.head.appendChild(l);})();
+  // site font = Montserrat Alternates everywhere. Preview others with ?font=alt (plain Montserrat text) or ?font=current (old Cormorant + Inter).
+  (function(){var f=new URLSearchParams(location.search).get('font'),h=document.documentElement,u='';if(f==='alt'){h.dataset.font='alt';u='family=Montserrat:wght@400;500;600';}else if(f==='current'){delete h.dataset.font;u='family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600';}if(!u)return;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+u+'&display=swap';document.head.appendChild(l);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Ethiopic:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ================= FONT PREVIEW: Montserrat Alternates ================= */
 html[data-font][lang]{ --fh:'Montserrat Alternates','Noto Sans Ethiopic',system-ui,sans-serif; --fb:'Montserrat','Noto Sans Ethiopic',system-ui,sans-serif; }
@@ -39,6 +39,11 @@ html[data-font="altall"][lang]{ --fb:'Montserrat Alternates','Noto Sans Ethiopic
 html[data-font] h1,html[data-font] h2,html[data-font] h3{font-weight:600;letter-spacing:-.02em;line-height:1.15}
 html[data-font] .brand b,html[data-font] .stat b,html[data-font] .donut-center b,html[data-font] footer .fbrand b,html[data-font] .motto::before{font-family:'Montserrat Alternates',sans-serif}
 html[data-font] .brand b{font-size:1.3rem;font-weight:700}
+.links a{white-space:nowrap}
+html[data-font] .links{gap:22px;font-size:.86rem}
+html[data-font] .brand small{letter-spacing:.12em;font-size:.56rem}
+html[data-font][lang="am"] .brand small{letter-spacing:.03em;font-size:.68rem}
+@media (max-width:1180px){ html[data-font] .links{gap:16px;font-size:.8rem} html[data-font] .brand small{display:none} }
 html[data-font] .stat b{font-size:2.1rem}
 html[data-font] .hero h1{font-size:clamp(2.1rem,4.3vw,3.7rem)}
 html[data-font] h2{font-size:clamp(1.7rem,3.3vw,2.6rem)}

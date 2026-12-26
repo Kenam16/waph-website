@@ -19,6 +19,7 @@ Every job gives a share to the church.
 
 - Amharic (`index.html`) and English (`en.html`, served at `/en`)
 - Light and dark themes
+- Font: Montserrat Alternates, with Noto Sans Ethiopic for Amharic
 - Plain HTML, CSS and JavaScript, with no build tools needed to run it
 - Hosted free on Cloudflare Pages
 
