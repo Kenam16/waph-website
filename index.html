@@ -303,7 +303,8 @@ html[lang="am"] .step h3{font-size:1.25rem}
 .legend{display:grid;gap:14px;margin-top:34px}
 .legend div{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
 .legend i{width:14px;height:14px;border-radius:4px;flex:none}
-.legend b{margin-left:auto;font-family:var(--fh);font-size:1.05rem;color:var(--gold-text);white-space:nowrap;padding-left:10px}
+.legend b{margin-left:auto;font-family:var(--fh);font-size:1.05rem;color:var(--gold-text);white-space:nowrap;padding-left:10px;flex:none}
+.legend span{flex:1 1 auto;min-width:0}
 
 /* ================= WORK ================= */
 .feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;padding:clamp(28px,5vw,60px);border:1px solid var(--line);border-radius:28px;background:var(--card);box-shadow:var(--shadow);position:relative;overflow:hidden}
@@ -384,7 +385,11 @@ html[data-theme="dark"] .contact .panel{background:radial-gradient(80% 120% at 5
 html[lang="am"] .contact h2{font-size:clamp(2rem,4.6vw,3.5rem)}
 .contact .lead{margin:0 auto 38px}
 .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1040px;margin:0 auto}
-@media (max-width:980px){.channels{grid-template-columns:repeat(2,1fr);max-width:640px}}
+@media (max-width:980px){
+  .channels{grid-template-columns:repeat(2,1fr);max-width:640px}
+  .channels .channel{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;row-gap:12px;align-items:center}
+  .channels .channel .go{grid-column:1/-1;justify-content:center;margin-top:0;padding:9px 12px;font-size:.84rem}
+}
 .channel{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;border:1px solid var(--line-2);background:var(--card);text-align:left;transition:transform .4s,border-color .3s}
 .channel:hover{transform:translateY(-4px);border-color:var(--gold)}
 .channel .ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f7dc8a,#d9a52a);color:#2b1d0e;flex:none}
@@ -564,10 +569,13 @@ html[lang="am"] .gcard h4{font-size:1.12rem}
   .offices span{padding:8px 14px;font-size:.86rem}
 }
 @media (max-width:380px){
-  .channels>*,.legend div{min-width:0}
-  .channel .go{white-space:normal;text-align:left}
-  .legend b{white-space:normal;text-align:right}
-  .channel{padding:16px}
+  .badge{font-size:.74rem;gap:8px;padding:5px 12px 5px 5px;white-space:nowrap}
+  .badge img{width:26px;height:26px}
+  .eyebrow{letter-spacing:.14em;gap:8px}
+  .eyebrow::before,.center .eyebrow::after,.groups .eyebrow::after,.sword .eyebrow::after{width:18px}
+  .legend div{gap:12px;padding:14px 14px}
+  .legend b{font-size:.98rem;padding-left:6px}
+  .legend span{font-size:.88rem}
   html[data-font] .brand b{font-size:1rem}
   .brand img{height:30px}
   .pill button{padding:5px 7px;font-size:.76rem}
@@ -1174,7 +1182,7 @@ en:{
   waphLead:"WAPh (Waldaa Afuurawaa Qulqulluu Phaawuloos) is a congregation of the Ethiopian Orthodox Tewahedo Church. It began with students of the Oromia Development Association (ODA) boarding school. Today our members are at the ODA schools in Adama and Bishoftu, Addis Ababa University, ASTU, Arsi University and other universities.",
   mottoLabel:"Our motto",
   motto:"We are not only members; we are part of the body of the Church. And because we are part of the body, we have work to do.",
-  swordEyebrow:"One sword, two edges",
+  swordEyebrow:"Work and service",
   swordTitle:"A sword sharpened <em>on both sides</em>",
   swordLead:"The members who serve the church are the same people who serve businesses with their skills. Like one sword with two edges, each of us works on both sides.",
   edge1t:"Skilled work for people", edge1s:"With our skills",
@@ -1402,7 +1410,7 @@ function render(){
   ];
   $('#channels').innerHTML = ch.map((c, i) => `
     <a href="${c[3]}" class="channel ${c[4]}"${c[3].startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${c[1]}"><span class="ci">${c[0]}</span>
-      <span><b>${c[1]}</b><span>${c[2]}</span><em class="go">${t.chGo[i]} ${ARROW}</em></span>
+      <span class="ct"><b>${c[1]}</b><span>${c[2]}</span></span><em class="go">${t.chGo[i]} ${ARROW}</em>
     </a>`).join('');
 
   $('#edge1').innerHTML = t.edge1.map(x => `<li>${x}</li>`).join('');
