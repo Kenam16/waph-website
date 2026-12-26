@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waph.pages.dev/sitemap.xml
